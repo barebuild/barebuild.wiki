@@ -1,6 +1,6 @@
 # Welcome! 
         
-Barebuild.com allows to interactively or non-interactively build or provision "stuff".
+Barebuild allows to interactively or non-interactively build or provision "stuff", using the SSH protocol to interact with the build server.
 
 You can find the list of supported commands below.
 
