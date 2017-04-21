@@ -66,7 +66,12 @@ Example: Install a nodejs script without the need to have any node-related depen
 
 Note:
 * A `run` wrapper comes with the tarball. It is required to properly set up the env variables required for the packaged binaries to find themselves.
-* The `prefix` is optional for Ruby, Go, and NodeJS buildpacks, since the language runtime properly supports relative loading, or generates a single binary, and as such the resulting tarball can be extracted wherever you see fit.
+* The `prefix` is optional for Ruby, Go, and NodeJS buildpacks, since the language runtime properly supports relative loading, or generates a single binary, and as such the resulting tarball can be extracted wherever you see fit
+* Ruby, Python and PHP projects require a specific buildpack since they require a language runtime that is dependent of the target distribution, and the default Heroku buildpack only handles ubuntu:14.04.
+
+        Python: https://github.com/pkgr/heroku-buildpack-python#buildcurl
+        Ruby: https://github.com/pkgr/heroku-buildpack-ruby#buildcurl
+        PHP: https://github.com/pkgr/heroku-buildpack-php#buildcurl
 
 ## http 
 
