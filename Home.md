@@ -51,7 +51,17 @@ Example: Get a precompiled `aws-cli` on your servers
 
     /opt/aws/run bin/aws ...
 
-Note the `run` wrapper that comes with the tarball. It is required to properly set up the env variables required for the packaged binaries to find themselves.
+Example: Install a nodejs script without the need to have any node-related dependencies installed on your system:
+
+    ssh barebuild.com vendor https://github.com/garbin/elasticsearch-reindex \
+        --buildpack=https://github.com/heroku/heroku-buildpack-nodejs \
+        --prefix=/opt/elasticsearch-reindex \
+        --target=ubuntu:14.04 | tar xzf -C /opt/elasticsearch-reindex
+    /opt/elasticsearch-reindex/run bin/elasticsearch-reindex.js ...
+
+Note:
+* A `run` wrapper comes with the tarball. It is required to properly set up the env variables required for the packaged binaries to find themselves.
+* The `prefix` is optional for Ruby, Go, and NodeJS buildpacks, since the language runtime properly supports relative loading, or generates a single binary, and as such the resulting tarball can be extracted wherever you see fit.
 
 ## http 
 
