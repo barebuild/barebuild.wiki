@@ -36,6 +36,23 @@ sles:12
 `el` stands for Enterprise Linux, which includes CentOS, RHEL, Oracle, Amazon among others.
 `sles` stands for SuSE Linux Enterprise.
 
+## vendor
+
+Get a tarball of any Ruby | Python | Go | PHP project with all the required dependencies (language runtime, libraries, etc.) vendored, as you would get by running Heroku buildpacks on top of that project.
+
+    vendor REPO --prefix --buildpack --target
+
+Example: Get a precompiled `aws-cli` on your servers
+
+    ssh barebuild.com vendor https://github.com/aws/aws-cli \
+      --prefix=/opt/aws \
+      --buildpack='https://github.com/pkgr/heroku-buildpack-python#buildcurl' \
+      --target=debian:7 | tar xzf -C /opt/aws
+
+    /opt/aws/run bin/aws ...
+
+Note the `run` wrapper that comes with the tarball. It is required to properly set up the env variables required for the packaged binaries to find themselves.
+
 ## http 
 
 Host anything on a short-lived HTTP server.
