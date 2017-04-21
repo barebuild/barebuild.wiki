@@ -12,12 +12,17 @@ On-demand compilation of binaries for specific linux distributions.
 
 Example: Compile ruby 2.3.1 for ubuntu 14.04, and make it available at `/usr/local/bin/ruby` and `/usr/local/bin/gem`:
 
-    ssh barebuild.com compile ruby --version=2.3.1 --target=ubuntu:14.04 | tar xzf -C /usr/local
+    ssh barebuild.com compile ruby \
+        --version=2.3.1 \
+        --target=ubuntu:14.04 | tar xzf -C /usr/local
 
 Example: Compile python 2.7.11 for debian 7, and make it available in `/opt/python-2.7`:
 
     mkdir -p /opt/python-2.7
-    ssh barebuild.com compile python --version=2.7.11 --target=debian:7 --prefix=/opt/python-2.7 | tar xzf -C /opt/python-2.7
+    ssh barebuild.com compile python \
+        --version=2.7.11 \
+        --target=debian:7 \
+        --prefix=/opt/python-2.7 | tar xzf -C /opt/python-2.7
 
 Supported target distributions:
 
