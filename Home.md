@@ -14,7 +14,7 @@ Example: Compile ruby 2.3.1 for ubuntu 14.04, and make it available at `/usr/loc
 
     ssh barebuild.com compile ruby \
         --version=2.3.1 \
-        --target=ubuntu:14.04 | tar xzf -C /usr/local
+        --target=ubuntu:14.04 | tar xzf - -C /usr/local
 
 Example: Compile python 2.7.11 for debian 7, and make it available in `/opt/python-2.7`:
 
@@ -22,7 +22,7 @@ Example: Compile python 2.7.11 for debian 7, and make it available in `/opt/pyth
     ssh barebuild.com compile python \
         --version=2.7.11 \
         --target=debian:7 \
-        --prefix=/opt/python-2.7 | tar xzf -C /opt/python-2.7
+        --prefix=/opt/python-2.7 | tar xzf - -C /opt/python-2.7
 
 Supported target distributions:
 
@@ -52,7 +52,7 @@ Example: Get a precompiled `aws-cli` on your servers
     ssh barebuild.com vendor https://github.com/aws/aws-cli \
       --prefix=/opt/aws \
       --buildpack='https://github.com/pkgr/heroku-buildpack-python#buildcurl' \
-      --target=debian:7 | tar xzf -C /opt/aws
+      --target=debian:7 | tar xzf - -C /opt/aws
 
     /opt/aws/run bin/aws ...
 
@@ -61,7 +61,7 @@ Example: Install a nodejs script without the need to have any node-related depen
     ssh barebuild.com vendor https://github.com/garbin/elasticsearch-reindex \
         --buildpack=https://github.com/heroku/heroku-buildpack-nodejs \
         --prefix=/opt/elasticsearch-reindex \
-        --target=ubuntu:14.04 | tar xzf -C /opt/elasticsearch-reindex
+        --target=ubuntu:14.04 | tar xzf - -C /opt/elasticsearch-reindex
     /opt/elasticsearch-reindex/run bin/elasticsearch-reindex.js ...
 
 Note:
