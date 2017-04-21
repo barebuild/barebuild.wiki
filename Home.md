@@ -54,7 +54,7 @@ Example: Get a precompiled `aws-cli` on your servers
       --buildpack='https://github.com/pkgr/heroku-buildpack-python#buildcurl' \
       --target=debian:7 | tar xzf - -C /opt/aws
 
-    /opt/aws/run bin/aws ...
+    /opt/aws/run bin/aws --help
 
 Example: Install a nodejs script without the need to have any node-related dependencies installed on your system:
 
@@ -62,7 +62,7 @@ Example: Install a nodejs script without the need to have any node-related depen
         --buildpack=https://github.com/heroku/heroku-buildpack-nodejs \
         --prefix=/opt/elasticsearch-reindex \
         --target=ubuntu:14.04 | tar xzf - -C /opt/elasticsearch-reindex
-    /opt/elasticsearch-reindex/run bin/elasticsearch-reindex.js ...
+    /opt/elasticsearch-reindex/run bin/elasticsearch-reindex.js --help
 
 Note:
 * A `run` wrapper comes with the tarball. It is required to properly set up the env variables required for the packaged binaries to find themselves.
